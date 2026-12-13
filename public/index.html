@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DXF ⇄ DWG Converter</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>DXF ⇄ DWG Converter</h1>
+        <p>Upload a drawing, convert it, verify it and download it.</p>
+      </div>
+      <span id="engine" class="pill">Checking engine…</span>
+    </header>
+
+    <main>
+      <ol class="steps">
+        <li id="step-upload" class="current">Upload</li>
+        <li id="step-convert">Convert</li>
+        <li id="step-download">Download</li>
+      </ol>
+
+      <div id="error" class="alert" role="alert" hidden></div>
+
+      <section id="upload-card" class="card">
+        <label id="dropzone" class="dropzone" for="file-input">
+          <strong>Drop a DXF or DWG file here</strong>
+          <span>or click to browse</span>
+          <span class="hint">DXF converts to DWG · DWG converts to DXF</span>
+          <input id="file-input" type="file" accept=".dxf,.dwg" />
+        </label>
+        <div id="upload-progress" class="progress" hidden>
+          <progress id="upload-bar" max="100" value="0"></progress>
+          <span id="upload-label">Uploading…</span>
+        </div>
+      </section>
+
+      <section id="job-card" class="card" hidden>
+        <div class="row between">
+          <div>
+            <h2 id="file-name"></h2>
+            <p id="file-facts" class="muted"></p>
+          </div>
+          <button id="reset" class="button ghost" type="button">
+            New file
+          </button>
+        </div>
+
+        <div class="row options">
+          <label>
+            Output version
+            <select id="version"></select>
+          </label>
+          <label class="check">
+            <input id="audit" type="checkbox" />
+            Repair errors while converting
+          </label>
+          <button id="convert" class="button primary" type="button"></button>
+        </div>
+      </section>
+
+      <section id="preview-card" class="card" hidden>
+        <div class="row between">
+          <h2>Preview</h2>
+          <div class="row">
+            <span class="muted">Scroll to zoom · drag to move</span>
+            <button id="zoom-out" class="button ghost" type="button">−</button>
+            <button id="zoom-in" class="button ghost" type="button">+</button>
+            <button id="zoom-fit" class="button ghost" type="button">Fit</button>
+          </div>
+        </div>
+        <p id="preview-warning" class="warning" hidden></p>
+        <div class="previews">
+          <figure>
+            <figcaption id="source-caption">Source</figcaption>
+            <div id="source-view" class="viewport"></div>
+          </figure>
+          <figure id="result-figure" hidden>
+            <figcaption id="result-caption">Converted</figcaption>
+            <div id="result-view" class="viewport"></div>
+          </figure>
+        </div>
+      </section>
+
+      <section id="report-card" class="card" hidden>
+        <div class="row between">
+          <h2>Verification</h2>
+          <span id="verdict" class="pill"></span>
+        </div>
+        <p id="report-summary"></p>
+        <ul id="report-differences" class="differences"></ul>
+        <details>
+          <summary>Objects by type</summary>
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Source</th>
+                <th>Converted</th>
+              </tr>
+            </thead>
+            <tbody id="report-types"></tbody>
+          </table>
+        </details>
+      </section>
+
+      <section id="download-card" class="card" hidden>
+        <h2>Download</h2>
+        <div class="row options">
+          <label>
+            Paper size (PDF)
+            <select id="paper"></select>
+          </label>
+          <label class="check">
+            <input id="monochrome" type="checkbox" />
+            Black &amp; white plot (PDF / DWF)
+          </label>
+        </div>
+        <div class="row">
+          <button id="download-cad" class="button primary" type="button"></button>
+          <button id="download-pdf" class="button" type="button">
+            Download PDF
+          </button>
+          <button id="download-dwf" class="button" type="button">
+            Download DWF
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div id="busy" class="busy" hidden>
+      <div class="spinner"></div>
+      <p id="busy-text"></p>
+    </div>
+
+    <script src="js/viewer.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
