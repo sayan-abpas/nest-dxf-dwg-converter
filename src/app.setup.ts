@@ -20,6 +20,10 @@ export function setupApp(app: NestExpressApplication): void {
     }),
   );
 
+  // Behind IIS / nginx the client address comes from X-Forwarded-For; without
+  // this the rate limiter would see every user as the proxy.
+  if (process.env.TRUST_PROXY === 'true') app.set('trust proxy', true);
+
   // Previews and plots are text heavy and compress very well.
   app.use(compression({ filter: () => true }));
 

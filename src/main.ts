@@ -19,9 +19,13 @@ async function bootstrap() {
     SwaggerModule.setup('api', app, document);
   }
 
+  // Lets a service stop wait for the current request instead of cutting it.
+  app.enableShutdownHooks();
+
   const port = process.env.PORT || DEFAULT_PORT;
-  await app.listen(port, '0.0.0.0');
-  console.log(`Application is running on: http://localhost:${port}`);
+  const host = process.env.HOST || '0.0.0.0';
+  await app.listen(port, host);
+  console.log(`Application is running on: http://${host}:${port}`);
 }
 
 bootstrap();

@@ -17,8 +17,13 @@ import { RequestLoggerMiddleware } from './logger/logger.middleware';
 @Module({
   imports: [
     ConfigModule.forRoot({
-      envFilePath:
-        process.env.NODE_ENV === 'production' ? '.env' : '.env.development',
+      // First file wins: .env.production / .env.development, then .env.
+      envFilePath: [
+        process.env.NODE_ENV === 'production'
+          ? '.env.production'
+          : '.env.development',
+        '.env',
+      ],
       isGlobal: true,
     }),
     ThrottlerModule.forRoot([{ ttl: 60000, limit: 100 }]),

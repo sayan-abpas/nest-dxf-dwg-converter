@@ -26,9 +26,14 @@ npm run dev
 | `npm test` | Unit tests |
 | `npm run test:e2e` | API tests with real conversions (needs ODA) |
 | `npm run lint` | Lint |
+| `npm run check:engine` | Server pre-flight check (engine, fonts, storage) |
 
-Linux servers: install the ODA package plus `xvfb`, and set `ODA_USE_XVFB=true`.
 Settings are described in [.env.example](.env.example).
+
+**Deploying:** see [DEPLOYMENT.md](DEPLOYMENT.md) (Windows Server). This cannot run
+on serverless hosts such as Vercel: it needs the ODA program installed, a
+writable disk, uploads of up to 150 MB, and one long-lived process. On Linux,
+install the ODA package plus `xvfb` and set `ODA_USE_XVFB=true`.
 
 ## API
 
